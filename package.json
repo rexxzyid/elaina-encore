@@ -1,0 +1,54 @@
+{
+    "name": "@rexxhayanasidev/elaina-encore",
+    "version": "0.1.0",
+    "description": "Rust and WebAssembly core for elaina-baileys: binary protocol, Noise, Signal, app state, message secret crypto and media helpers.",
+    "author": "RexxHayanasi",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/rexxzyid/elaina-encore.git"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    },
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "files": [
+        "dist/index.js",
+        "dist/index.cjs",
+        "dist/index.d.ts",
+        "dist/wasm/simd.wasm",
+        "dist/wasm/nosimd.wasm",
+        "pkg/elaina_encore.d.ts",
+        "THIRD_PARTY_LICENSES.md",
+        "NOTICE.md"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs"
+        }
+    },
+    "scripts": {
+        "fetch-prebuilt": "node scripts/fetch-prebuilt.mjs",
+        "build:wasm": "node scripts/build-wasm.mjs",
+        "build:ts": "node scripts/build-ts.mjs",
+        "prebuild": "node scripts/clean.mjs",
+        "postbuild": "tsc -p tsconfig.json --outDir dist && node scripts/third-party-licenses.mjs",
+        "build": "npm run prebuild && npm run build:wasm && npm run build:ts && npm run postbuild",
+        "build:profile": "npm run prebuild && node scripts/build-wasm.mjs --profile && npm run build:ts && npm run postbuild",
+        "build:licenses": "node scripts/third-party-licenses.mjs",
+        "prepublishOnly": "npm run build"
+    },
+    "devDependencies": {
+        "@types/node": "^24.10.1",
+        "esbuild": "^0.28.1",
+        "typescript": "^5.9.3"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}
